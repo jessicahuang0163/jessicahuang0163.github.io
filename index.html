@@ -19,14 +19,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         :root {
-            --primary: #1a56db;
-            --primary-light: #e8eefb;
-            --text: #1f2937;
-            --text-light: #6b7280;
-            --bg: #ffffff;
-            --section-bg: #f9fafb;
-            --border: #e5e7eb;
-            --accent: #dc2626;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --primary-light: #edf3ff;
+            --primary-border: #c7d9fc;
+            --text: #26231f;
+            --text-soft: #433e38;
+            --text-light: #6b655c;
+            --bg: #faf8f4;
+            --surface: #fffefb;
+            --section-bg: #f3efe7;
+            --border: rgba(68, 57, 45, 0.14);
+            --border-soft: rgba(68, 57, 45, 0.08);
+            --accent: #b91c1c;
+            --shadow-xs: 0 1px 2px rgba(42, 34, 24, 0.05);
+            --shadow-sm: 0 4px 16px -4px rgba(42, 34, 24, 0.07), 0 1px 3px rgba(42, 34, 24, 0.04);
         }
 
         * {
@@ -38,33 +45,40 @@
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             color: var(--text);
-            background: var(--bg);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(960px 440px at 12% -90px, rgba(236, 224, 204, 0.42) 0%, rgba(236, 224, 204, 0) 64%),
+                radial-gradient(760px 380px at 94% 4%, rgba(219, 234, 254, 0.28) 0%, rgba(219, 234, 254, 0) 65%);
+            background-attachment: fixed;
             line-height: 1.7;
             font-size: 15px;
+            -webkit-font-smoothing: antialiased;
         }
 
         a {
             color: var(--primary);
             text-decoration: none;
-            transition: color 0.2s;
+            transition: color 0.2s, background-color 0.2s, border-color 0.2s;
         }
         a:hover {
-            color: #1e40af;
+            color: var(--primary-hover);
             text-decoration: underline;
+            text-underline-offset: 2px;
         }
 
         /* Navigation */
         nav {
             position: sticky;
             top: 0;
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(10px);
+            background: rgba(250, 248, 244, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
             z-index: 100;
-            padding: 0 20px;
+            padding: 0 24px;
         }
         nav .nav-inner {
-            max-width: 900px;
+            max-width: 980px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -75,10 +89,11 @@
             font-weight: 700;
             font-size: 16px;
             color: var(--text);
+            letter-spacing: -0.01em;
         }
         nav .nav-links {
             display: flex;
-            gap: 24px;
+            gap: 22px;
         }
         nav .nav-links a {
             color: var(--text-light);
@@ -100,7 +115,7 @@
 
         /* About hero */
         .profile-header {
-            padding: 52px 0 40px;
+            padding: 48px 0 34px;
         }
         .about-hero-main {
             display: grid;
@@ -116,6 +131,7 @@
             line-height: 1.25;
             font-weight: 700;
             margin-bottom: 4px;
+            letter-spacing: -0.015em;
         }
         .profile-info .name-cn {
             font-size: 19px;
@@ -141,14 +157,15 @@
             padding: 5px 11px;
             border: 1px solid var(--border);
             border-radius: 7px;
-            background: var(--section-bg);
-            color: var(--text-light);
+            background: var(--surface);
+            color: var(--text-soft);
             font-size: 12px;
             line-height: 1.4;
+            box-shadow: var(--shadow-xs);
         }
         .profile-links a:hover {
             color: var(--primary);
-            border-color: #bfdbfe;
+            border-color: var(--primary-border);
             background: var(--primary-light);
             text-decoration: none;
         }
@@ -162,21 +179,24 @@
             height: 320px;
             border-radius: 12px;
             object-fit: cover;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 26px rgba(42, 34, 24, 0.12);
         }
 
         /* Sections */
         .section {
-            padding: 32px 0;
+            padding: 30px 0;
             border-top: 1px solid var(--border);
         }
         .section-title {
             font-size: 20px;
             font-weight: 700;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             display: flex;
             align-items: center;
             gap: 10px;
+            color: var(--text);
+            letter-spacing: -0.01em;
         }
         .section-title i {
             color: var(--primary);
@@ -200,6 +220,7 @@
         .research-tags span {
             padding: 4px 12px;
             background: var(--primary-light);
+            border: 1px solid var(--primary-border);
             color: var(--primary);
             border-radius: 20px;
             font-size: 13px;
@@ -207,16 +228,153 @@
         }
         .about-hero-extra {
             max-width: 820px;
-            margin-top: 22px;
+            margin-top: 20px;
         }
         .contact-invite {
             padding: 12px 16px;
-            background: linear-gradient(135deg, #f0f9ff, #eff6ff);
+            background: linear-gradient(135deg, #f5f1e8, #eef4ff);
             border-left: 3px solid var(--primary);
             border-radius: 0 8px 8px 0;
             margin-top: 10px;
             font-style: italic;
+            color: var(--text-soft);
+        }
+
+        /* Education & Internships (Side-by-side 4:6 card) */
+        .exp-section {
+            padding: 28px 0;
+            border-top: 1px solid var(--border);
+        }
+        .exp-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            padding: 24px 26px;
+        }
+        .exp-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+            gap: 28px;
+            align-items: start;
+        }
+        .exp-col {
+            min-width: 0;
+        }
+        .exp-col-intern {
+            padding-left: 26px;
+            border-left: 1px solid var(--border-soft);
+        }
+        .exp-col-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .exp-col-title i {
+            font-size: 15px;
+        }
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .exp-item {
+            display: flex;
+            gap: 13px;
+            padding: 12px 0;
+            align-items: flex-start;
+        }
+        .exp-item:first-child {
+            padding-top: 4px;
+        }
+        .exp-item:last-child {
+            padding-bottom: 2px;
+        }
+        .exp-item + .exp-item {
+            border-top: 1px solid var(--border-soft);
+        }
+        .exp-logo {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 9px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-xs);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 4px;
+            margin-top: 2px;
+        }
+        .exp-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .exp-logo-bleed {
+            padding: 0;
+            border-color: rgba(68, 57, 45, 0.12);
+        }
+        .exp-logo-bleed img {
+            object-fit: cover;
+        }
+        .exp-logo-wide {
+            padding: 4px 2px;
+        }
+        .exp-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .exp-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 2px 10px;
+        }
+        .exp-head h3 {
+            font-size: 14.5px;
+            font-weight: 600;
+            line-height: 1.35;
             color: var(--text);
+        }
+        .exp-date {
+            font-size: 12px;
+            font-style: italic;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+        .exp-role {
+            font-size: 13px;
+            color: var(--text-soft);
+            font-weight: 500;
+            margin-top: 2px;
+            line-height: 1.45;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .exp-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0 7px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        .exp-detail {
+            font-size: 12.5px;
+            color: var(--text-light);
+            margin-top: 4px;
+            line-height: 1.55;
         }
 
         /* News */
@@ -226,13 +384,13 @@
             overscroll-behavior: contain;
             padding: 4px 18px 4px 0;
             scrollbar-width: thin;
-            scrollbar-color: #cbd5e1 transparent;
+            scrollbar-color: rgba(107, 101, 92, 0.35) transparent;
         }
         .news-scroll::-webkit-scrollbar {
             width: 7px;
         }
         .news-scroll::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: rgba(107, 101, 92, 0.35);
             border-radius: 999px;
         }
         .news-scroll::-webkit-scrollbar-track {
@@ -248,7 +406,7 @@
             align-items: flex-start;
         }
         .news-list li + li {
-            border-top: 1px solid #f3f4f6;
+            border-top: 1px solid var(--border-soft);
         }
         .news-date {
             flex-shrink: 0;
@@ -274,9 +432,9 @@
             margin-right: 8px;
             box-sizing: border-box;
         }
-        .badge-pub { background: #dbeafe; color: #1d4ed8; }
-        .badge-award { background: #fef3c7; color: #b45309; }
-        .badge-intern { background: #d1fae5; color: #065f46; }
+        .badge-pub { background: #e6efff; color: #1d4ed8; }
+        .badge-award { background: #fef0d5; color: #a15407; }
+        .badge-intern { background: #ddf5ea; color: #066348; }
         .news-highlight {
             color: var(--accent);
             font-weight: 700;
@@ -293,19 +451,20 @@
             padding: 20px 0;
         }
         .pub-item + .pub-item {
-            border-top: 1px solid #f3f4f6;
+            border-top: 1px solid var(--border-soft);
         }
         .pub-thumb {
             flex-shrink: 0;
             width: 280px;
             height: 175px;
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
-            background: var(--section-bg);
+            background: var(--surface);
             display: flex;
             align-items: center;
             justify-content: center;
             border: 1px solid var(--border);
+            box-shadow: var(--shadow-xs);
         }
         .pub-thumb img {
             width: 100%;
@@ -395,9 +554,10 @@
         .pub-links a {
             font-size: 12px;
             padding: 3px 10px;
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 6px;
-            color: var(--text-light);
+            color: var(--text-soft);
             display: inline-flex;
             align-items: center;
             gap: 4px;
@@ -405,7 +565,7 @@
         }
         .pub-links a:hover {
             background: var(--primary-light);
-            border-color: var(--primary);
+            border-color: var(--primary-border);
             color: var(--primary);
             text-decoration: none;
         }
@@ -418,101 +578,6 @@
             padding-bottom: 4px;
         }
 
-        /* Education */
-        .edu-item {
-            display: flex;
-            gap: 20px;
-            padding: 16px 0;
-            align-items: flex-start;
-        }
-        .edu-icon {
-            flex-shrink: 0;
-            width: 72px;
-            height: 72px;
-            border-radius: 0;
-            background: transparent;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-        .edu-icon img {
-            width: 64px;
-            height: 64px;
-            object-fit: contain;
-        }
-        .edu-info h3 {
-            font-size: 15px;
-            font-weight: 600;
-        }
-        .edu-info .edu-degree {
-            font-size: 14px;
-            color: var(--text-light);
-        }
-        .edu-info .edu-date {
-            font-size: 13px;
-            color: var(--text-light);
-        }
-        .edu-info .edu-detail {
-            font-size: 13px;
-            color: var(--text-light);
-            margin-top: 4px;
-        }
-
-        /* Internship */
-        .intern-item {
-            display: flex;
-            gap: 20px;
-            padding: 16px 0;
-            align-items: flex-start;
-        }
-        .intern-item + .intern-item {
-            border-top: 1px solid #f3f4f6;
-        }
-        .intern-icon {
-            flex-shrink: 0;
-            width: 72px;
-            height: 72px;
-            border-radius: 0;
-            background: transparent;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-        .intern-icon img {
-            width: 64px;
-            height: 64px;
-            object-fit: contain;
-        }
-        .intern-icon-lg {
-            width: 120px !important;
-            height: 72px !important;
-        }
-        .intern-icon-lg img {
-            width: 120px !important;
-            height: 72px !important;
-        }
-        .intern-info h3 {
-            font-size: 15px;
-            font-weight: 600;
-        }
-        .intern-info .intern-role {
-            font-size: 14px;
-            color: var(--text-light);
-        }
-        .intern-info .intern-date {
-            font-size: 13px;
-            color: var(--text-light);
-        }
-        .intern-info .intern-detail {
-            font-size: 13px;
-            color: var(--text-light);
-            margin-top: 4px;
-            line-height: 1.6;
-        }
-
         /* Awards */
         .awards-grid {
             display: grid;
@@ -523,8 +588,10 @@
             align-items: flex-start;
             gap: 12px;
             padding: 10px 16px;
-            background: var(--section-bg);
-            border-radius: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 9px;
+            box-shadow: var(--shadow-xs);
             font-size: 14px;
         }
         .award-item .award-year {
@@ -571,6 +638,22 @@
         }
 
         /* Responsive */
+        @media (max-width: 820px) {
+            .exp-card {
+                padding: 20px 18px;
+            }
+            .exp-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .exp-col-intern {
+                padding-left: 0;
+                padding-top: 20px;
+                border-left: none;
+                border-top: 1px solid var(--border);
+            }
+        }
+
         @media (max-width: 768px) {
             .profile-header {
                 padding-top: 34px;
@@ -649,10 +732,10 @@
         <span class="nav-name">Junjie Huang</span>
         <div class="nav-links">
             <a href="#about">About</a>
-            <a href="#news">News</a>
-            <a href="#publications">Publications</a>
             <a href="#education">Education</a>
             <a href="#internships">Internships</a>
+            <a href="#news">News</a>
+            <a href="#publications">Publications</a>
             <a href="#awards">Awards</a>
             <a href="#service">Service</a>
         </div>
@@ -677,7 +760,7 @@
                         I am a Ph.D. student in Computer Science at Shanghai Jiao Tong University (SJTU), working in the <a href="http://apex.sjtu.edu.cn/">APEX Data &amp; Knowledge Management Lab</a> under the supervision of <a href="https://wnzhang.net/">Prof. Weinan Zhang</a> and <a href="https://seiee.sjtu.edu.cn/english/detail/841_695.htm">Prof. Yong Yu</a>. I received my B.Eng. in Artificial Intelligence from the <strong>Elite Talent Program</strong> at SJTU in 2023. My research mainly focuses on Large Language Models, AI Agents, Information Retrieval, and Recommender Systems.
                     </p>
                     <p>
-                        I am currently a research intern at <a href="https://open.youtu.qq.com/">Tencent Youtu Lab</a> (2025&ndash;). Previously, I interned at <a href="https://www.noahlab.com.hk/">Huawei Noah's Ark Lab</a> (2022&ndash;2023) and <a href="https://cc.cmbchina.com/">China Merchants Bank Credit Card Center</a> (2021, 2024).
+                        I am currently a <strong>Top Talent Research Intern</strong> at <a href="https://www.minimax.io/" target="_blank" rel="noopener noreferrer">MiniMax</a> (Nov 2026&ndash;), focusing on LLM mid-training, particularly bad-pattern analysis and data-centric strategies for efficient mid-training. Previously, I interned at <a href="https://open.youtu.qq.com/" target="_blank" rel="noopener noreferrer">Tencent Youtu Lab</a> (2025&ndash;2026), <a href="https://www.noahlab.com.hk/" target="_blank" rel="noopener noreferrer">Huawei Noah's Ark Lab</a> (2022&ndash;2023), and <a href="https://cc.cmbchina.com/" target="_blank" rel="noopener noreferrer">China Merchants Bank Credit Card Center</a> (2021, 2024).
                     </p>
                 </div>
             </div>
@@ -701,11 +784,127 @@
         </div>
     </section>
 
+    <!-- Education & Internships (Side-by-Side 4:6) -->
+    <section class="exp-section" id="experience">
+        <div class="exp-card">
+            <div class="exp-grid">
+                <!-- Education -->
+                <div class="exp-col exp-col-edu" id="education">
+                    <h2 class="section-title exp-col-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <div class="exp-logo">
+                                <img src="images/Sjtu-logo-standard-red.png" alt="SJTU">
+                            </div>
+                            <div class="exp-body">
+                                <div class="exp-head">
+                                    <h3><a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Shanghai Jiao Tong University (SJTU)</a></h3>
+                                    <span class="exp-date">Sept 2023 &ndash; Jun 2028 (Expected)</span>
+                                </div>
+                                <div class="exp-role">Ph.D. in Computer Science and Technology</div>
+                                <div class="exp-detail">
+                                    GPA: 3.87/4.00 &bull; <a href="http://apex.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">APEX Lab</a> &bull; Advised by <a href="https://wnzhang.net/" target="_blank" rel="noopener noreferrer">Prof. Weinan Zhang</a> and <a href="https://seiee.sjtu.edu.cn/english/detail/841_695.htm" target="_blank" rel="noopener noreferrer">Prof. Yong Yu</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="exp-item">
+                            <div class="exp-logo">
+                                <img src="images/Sjtu-logo-standard-red.png" alt="SJTU">
+                            </div>
+                            <div class="exp-body">
+                                <div class="exp-head">
+                                    <h3><a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Shanghai Jiao Tong University (SJTU)</a></h3>
+                                    <span class="exp-date">Sept 2019 &ndash; Jun 2023</span>
+                                </div>
+                                <div class="exp-role">B.Eng. in Artificial Intelligence, Elite Talent Program</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internships -->
+                <div class="exp-col exp-col-intern" id="internships">
+                    <h2 class="section-title exp-col-title"><i class="fas fa-briefcase"></i> Internships</h2>
+                    <div class="exp-list">
+                        <div class="exp-item">
+                            <div class="exp-logo exp-logo-bleed">
+                                <img src="images/minimax_logo.jpg" alt="MiniMax">
+                            </div>
+                            <div class="exp-body">
+                                <div class="exp-head">
+                                    <h3><a href="https://www.minimax.io/" target="_blank" rel="noopener noreferrer">MiniMax</a></h3>
+                                    <span class="exp-date">Nov 2026 &ndash; Present</span>
+                                </div>
+                                <div class="exp-role">Research Intern <span class="exp-tag">Top Talent Program</span></div>
+                                <div class="exp-detail">
+                                    Research on LLM mid-training, focusing on systematic bad-pattern diagnosis and data-centric curation and mixing strategies for more efficient mid-training.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="exp-item">
+                            <div class="exp-logo exp-logo-wide">
+                                <img src="images/tencent_logo_icon_169619.png" alt="Tencent">
+                            </div>
+                            <div class="exp-body">
+                                <div class="exp-head">
+                                    <h3><a href="https://open.youtu.qq.com/" target="_blank" rel="noopener noreferrer">Tencent &mdash; Youtu Lab</a></h3>
+                                    <span class="exp-date">Jun 2025 &ndash; Nov 2026</span>
+                                </div>
+                                <div class="exp-role">Algorithm Research Intern</div>
+                                <div class="exp-detail">
+                                    LLM pre-training &amp; recursive self-improvement (EMNLP 2026 Findings; Tencent Excellent Patent); contributed to the <a href="https://arxiv.org/abs/2512.24618" target="_blank" rel="noopener noreferrer">Youtu-LLM Technical Report</a> (featured on <a href="https://modelscope.cn/" target="_blank" rel="noopener noreferrer">ModelScope</a>).
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="exp-item">
+                            <div class="exp-logo">
+                                <img src="images/cn_merchants_bank_logo.jpg" alt="CMB">
+                            </div>
+                            <div class="exp-body">
+                                <div class="exp-head">
+                                    <h3><a href="https://cc.cmbchina.com/" target="_blank" rel="noopener noreferrer">China Merchants Bank &mdash; Credit Card Center</a></h3>
+                                    <span class="exp-date">Jul&ndash;Sept 2021; Feb&ndash;Sept 2024</span>
+                                </div>
+                                <div class="exp-role">Algorithm Research Intern</div>
+                                <div class="exp-detail">
+                                    Retrieval &amp; multi-channel fusion in RecSys (<a href="https://dl.acm.org/journal/tois" target="_blank" rel="noopener noreferrer">TOIS</a>, <a href="https://thewebconf.org/" target="_blank" rel="noopener noreferrer">WWW 2025</a> Student Travel Award); deployed to millions of DAUs (<strong>+17% CTR</strong>).
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="exp-item">
+                            <div class="exp-logo">
+                                <img src="images/huawei_logo.jpg" alt="Huawei">
+                            </div>
+                            <div class="exp-body">
+                                <div class="exp-head">
+                                    <h3><a href="https://www.noahlab.com.hk/" target="_blank" rel="noopener noreferrer">Huawei &mdash; Noah's Ark Lab</a></h3>
+                                    <span class="exp-date">Jul 2022 &ndash; Feb 2023</span>
+                                </div>
+                                <div class="exp-role">Algorithm Research Intern</div>
+                                <div class="exp-detail">
+                                    Ranking &amp; user behavior retrieval for RecSys (<a href="https://www.kdd.org/" target="_blank" rel="noopener noreferrer">KDD 2023</a>, <a href="https://thewebconf.org/" target="_blank" rel="noopener noreferrer">WWW 2024</a>).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- News -->
     <div class="section" id="news">
         <h2 class="section-title"><i class="fas fa-bolt"></i> News</h2>
         <div class="news-scroll" tabindex="0" aria-label="Scrollable news archive">
         <ul class="news-list">
+            <li>
+                <span class="news-date">Nov 2026</span>
+                <span class="news-content"><span class="news-badge badge-intern"><i class="fas fa-building"></i> Intern</span> Joined <strong>MiniMax</strong> as a <strong class="news-highlight">Top Talent Research Intern</strong> working on LLM mid-training!</span>
+            </li>
             <li>
                 <span class="news-date">Sept 2026</span>
                 <span class="news-content"><span class="news-badge badge-award"><i class="fas fa-medal"></i> Program</span> Selected for Optiver QuantFocus Program.</span>
@@ -937,70 +1136,6 @@
 
     </div>
 
-    <!-- Education -->
-    <div class="section" id="education">
-        <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
-
-        <div class="edu-item">
-            <div class="edu-icon"><img src="images/Sjtu-logo-standard-red.png" alt="SJTU"></div>
-            <div class="edu-info">
-                <h3><a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University (SJTU)</a></h3>
-                <div class="edu-degree">Ph.D. in Computer Science and Technology</div>
-                <div class="edu-date">Sept 2023 &ndash; Jun 2028 (Expected)</div>
-                <div class="edu-detail">GPA: 3.87/4.00 &bull; <a href="http://apex.sjtu.edu.cn/">APEX Data & Knowledge Management Lab</a> &bull; Supervised by <a href="https://wnzhang.net/">Prof. Weinan Zhang</a> and <a href="https://seiee.sjtu.edu.cn/english/detail/841_695.htm">Prof. Yong Yu</a></div>
-            </div>
-        </div>
-
-        <div class="edu-item">
-            <div class="edu-icon"><img src="images/Sjtu-logo-standard-red.png" alt="SJTU"></div>
-            <div class="edu-info">
-                <h3><a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University (SJTU)</a></h3>
-                <div class="edu-degree">B.Eng. in Artificial Intelligence, Elite Talent Program</div>
-                <div class="edu-date">Sept 2019 &ndash; Jun 2023</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Internship Experience -->
-    <div class="section" id="internships">
-        <h2 class="section-title"><i class="fas fa-briefcase"></i> Internships</h2>
-
-        <div class="intern-item">
-            <div class="intern-icon intern-icon-lg"><img src="images/tencent_logo_icon_169619.png" alt="Tencent"></div>
-            <div class="intern-info">
-                <h3><a href="https://open.youtu.qq.com/">Tencent &mdash; Youtu Lab</a></h3>
-                <div class="intern-role">Algorithm Research Intern</div>
-                <div class="intern-date">Jun 2025 &ndash; Present</div>
-                <div class="intern-detail">
-                    Research on LLM pre-training and recursive self-improvement (RSI), with work published at EMNLP 2026 and recognized as Tencent Excellent Patents. Also contributed to the <a href="#">Youtu-LLM Technical Report</a>, featured on the <a href="https://modelscope.cn/">ModelScope</a> homepage.
-                </div>
-            </div>
-        </div>
-
-        <div class="intern-item">
-            <div class="intern-icon intern-icon-lg"><img src="images/cn_merchants_bank_logo.jpg" alt="CMB"></div>
-            <div class="intern-info">
-                <h3><a href="https://cc.cmbchina.com/">China Merchants Bank &mdash; Credit Card Center</a></h3>
-                <div class="intern-role">Algorithm Research Intern</div>
-                <div class="intern-date">Jul 2021 &ndash; Sept 2021; Feb 2024 &ndash; Sept 2024</div>
-                <div class="intern-detail">
-                    Research on retrieval methods and multi-channel fusion in recommender systems. Published survey in <a href="https://dl.acm.org/journal/tois">TOIS</a> and paper at <a href="https://thewebconf.org/">WWW 2025</a> (Student Travel Award). Deployed model in production with millions of DAUs, increasing CTR by <strong>17%</strong>.
-                </div>
-            </div>
-        </div>
-
-        <div class="intern-item">
-            <div class="intern-icon intern-icon-lg"><img src="images/huawei_logo.jpg" alt="Huawei"></div>
-            <div class="intern-info">
-                <h3><a href="https://www.noahlab.com.hk/">Huawei &mdash; Noah's Ark Lab</a></h3>
-                <div class="intern-role">Algorithm Research Intern</div>
-                <div class="intern-date">Jul 2022 &ndash; Feb 2023</div>
-                <div class="intern-detail">
-                    Research on ranking methods and user behavior retrieval for recommender systems. Published at <a href="https://www.kdd.org/">KDD 2023</a> and <a href="https://thewebconf.org/">WWW 2024</a>.
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Awards -->
     <div class="section" id="awards">
@@ -1053,7 +1188,7 @@
     <div class="section" id="service">
         <h2 class="section-title"><i class="fas fa-hands-helping"></i> Leadership & Services</h2>
         <ul class="service-list">
-            <li><i class="fas fa-check-circle"></i> Reviewer for top conferences/journals: NeurIPS, ICML, TKDE, WWW, AAAI, ACM MM</li>
+            <li><i class="fas fa-check-circle"></i> Reviewer for top conferences/journals: ICLR, NeurIPS, ICML, TKDE, WWW, AAAI, ACM MM</li>
             <li><i class="fas fa-check-circle"></i> Teaching Assistant for Graduate Course CS7309: Reinforcement Learning Theory and Algorithms, SJTU, 2026</li>
             <li><i class="fas fa-check-circle"></i> Teaching Assistant for Micro-Major Program in Intelligent Systems and AI Applications，SJTU, 2026</li>
             <li><i class="fas fa-check-circle"></i> Class Youth League Secretary during both undergraduate and doctoral studies at SJTU</li>
@@ -1068,14 +1203,14 @@
     <div class="container">
         <!-- ClustrMaps Globe Widget -->
         <div class="visitor-map">
-            <script type="text/javascript" id="clustrmaps" src="https://cdn.clustrmaps.com/map_v2.js?d=SyNpOfoqWfzIJCXdLJ8Y1JPR8UeOq3cyC3pLaWjzz58&cl=080808&w=250&t=tt&co=ffffff&cmo=ff5353&cmn=3acc3a&ct=080808"></script>
+            <script type="text/javascript" id="clustrmaps" src="https://cdn.clustrmaps.com/map_v2.js?d=SyNpOfoqWfzIJCXdLJ8Y1JPR8UeOq3cyC3pLaWjzz58&cl=26231f&w=250&t=tt&co=faf8f4&cmo=ff5353&cmn=3acc3a&ct=26231f"></script>
             <noscript>
                 <a href="https://clustrmaps.com/site/1c4s6" title="ClustrMaps">
-                    <img src="https://www.clustrmaps.com/map_v2.png?d=SyNpOfoqWfzIJCXdLJ8Y1JPR8UeOq3cyC3pLaWjzz58&cl=080808&w=250&t=tt&co=ffffff&ct=080808" alt="Visitor map" />
+                    <img src="https://www.clustrmaps.com/map_v2.png?d=SyNpOfoqWfzIJCXdLJ8Y1JPR8UeOq3cyC3pLaWjzz58&cl=26231f&w=250&t=tt&co=faf8f4&ct=26231f" alt="Visitor map" />
                 </a>
             </noscript>
         </div>
-        <p style="margin-top:16px;">&copy; 2026 Junjie Huang. Last updated: July 2026.</p>
+        <p style="margin-top:16px;">&copy; 2026 Junjie Huang. Last updated: December 2026.</p>
     </div>
 </footer>
 
@@ -1083,9 +1218,18 @@
 <script>
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+            if (!href || href === '#') {
+                e.preventDefault();
+                return;
+            }
+            const scrollSelector =
+                (href === '#education' || href === '#internships') && window.innerWidth > 820
+                    ? '#experience'
+                    : href;
+            const target = document.querySelector(scrollSelector);
             if (target) {
+                e.preventDefault();
                 const navHeight = document.querySelector('nav').offsetHeight;
                 const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 16;
                 window.scrollTo({ top: targetPosition, behavior: 'smooth' });
